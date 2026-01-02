@@ -1,0 +1,77 @@
+-- RAYFIELD UI LOAD
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+-- SERVICES
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- REMOTES
+local RF_Speed = game:GetService("ReplicatedStorage").RemoteFunctions.UpgradeSpeed
+local RF_Rebirth = game:GetService("ReplicatedStorage").RemoteFunctions.Rebirth
+
+local amount = 999999999
+
+-- STATES
+local speedActive = false
+local rebirthActive = false
+
+-- WINDOW
+local Window = Rayfield:CreateWindow({
+   Name = "🚀 INF SPEED + REBIRTH HUB",
+   LoadingTitle = "Inf Hub",
+   LoadingSubtitle = "Rayfield Edition",
+   ConfigurationSaving = {
+      Enabled = false
+   },
+   Discord = {
+      Enabled = false
+   },
+   KeySystem = false
+})
+
+-- TAB
+local MainTab = Window:CreateTab("Main", 4483362458)
+
+-- SPEED TOGGLE
+MainTab:CreateToggle({
+   Name = "Infinite Speed",
+   CurrentValue = false,
+   Flag = "InfSpeed",
+   Callback = function(Value)
+       speedActive = Value
+
+       if speedActive then
+           task.spawn(function()
+               while speedActive do
+                   pcall(function()
+                       RF_Speed:InvokeServer(amount)
+                   end)
+                   task.wait(0.15)
+               end
+           end)
+       end
+   end,
+})
+
+-- REBIRTH TOGGLE
+MainTab:CreateToggle({
+   Name = "Infinite Rebirth",
+   CurrentValue = false,
+   Flag = "InfRebirth",
+   Callback = function(Value)
+       rebirthActive = Value
+
+       if rebirthActive then
+           task.spawn(function()
+               while rebirthActive do
+                   pcall(function()
+                       RF_Rebirth:InvokeServer(amount)
+                   end)
+                   task.wait(0.2)
+               end
+           end)
+       end
+   end,
+})
+
+
